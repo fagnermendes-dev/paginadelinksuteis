@@ -1,0 +1,269 @@
+.btn-whatsapp {
+  margin-top: 3.2rem;
+  margin-bottom: 11rem;
+  border-radius: 500px;
+  border: 0.4rem solid $destaque-20;
+  background: $destaque-10;
+  display: inline-flex;
+  padding: 1.6rem 4.7rem;
+  align-items: center;
+  gap: 0.8rem;
+  color: $principal;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: normal;
+  text-transform: uppercase;
+  transition: 0.3s ease;
+
+  &:hover {
+    background-color: $destaque-20;
+    border-color: $destaque-10;
+    color: $principal;
+  }
+  @include responsivo ('mobile'){
+    font-size: 1.6rem;
+    padding: 1.6rem 2.4rem;
+    align-self: center;
+  }
+}
+
+.card-processos {
+  position: relative;
+  width: 100%;
+  max-width: 33rem;
+  display: flex;
+  padding: 3.2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 1.6rem;
+  border: 0.08rem solid rgba(245, 245, 245, 0.32);
+  background: $gradiente-01;
+  left: 7rem;
+  transition:
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  span {
+    position: absolute;
+    top: 48%;
+    left: -6rem;
+    transform: translateY(-43%); // Puxa o número metade para fora
+    font-family: "Abhaya Libre";
+    font-size: 9.6rem;
+    font-weight: 800;
+    color: $texto-10;
+    opacity: 0.25;
+    z-index: -1;
+    transition:
+      transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 0.3s ease;
+  }
+
+  .icon {
+    margin-bottom: 2rem;
+    transition: transform 0.4s ease;
+  }
+
+  .text {
+    h3 {
+      color: $texto-10;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      color: $texto-20;
+      line-height: 120%;
+    }
+  }
+
+  &:hover {
+    /* O card levanta de forma suave */
+    transform: translateY(-0.6rem);
+    border-color: rgba(245, 245, 245, 0.64);
+
+    /* O Efeito Cascata no Número Gigante: */
+    span {
+      opacity: 1;
+      /* Acende o número com brilho total */
+
+      /* Mantém o alinhamento vertical (-43%) mas empurra -15px para a esquerda, 
+         criando um efeito físico de deslocamento lindo! */
+      transform: translateY(-43%) translateX(-1.5rem);
+    }
+
+    /* Opcional: Faz o ícone dar um pulinho sutil para cima */
+    .icon {
+      transform: translateY(-0.2rem);
+    }
+  }
+
+  @include responsivo ('mobile') {
+    .card-processos {
+      max-width: 27rem;
+    }
+
+    .text {
+      p {
+        font-size: 1.4rem;
+      }
+    }
+  }
+}
+
+.card-servicos {
+  position: relative;
+  width: 100%;
+  max-width: 28.8rem;
+  display: flex;
+  padding: 3.2rem 2.4rem;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1.6rem;
+  background-color: $apoio;
+  transition: background-color 0.3s ease;
+
+  .icon-detalhe {
+    position: absolute;
+    top: -3%;
+    z-index: 2;
+  }
+
+  .text {
+    flex-direction: column;
+
+    h3 {
+      color: $texto-10;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      color: $texto-20;
+      line-height: 120%;
+      max-width: 22rem;
+    }
+  }
+
+  &:hover {
+    /* Faz o card subir 8px de forma muito elegante e fluida */
+    transform: translateY(-0.8rem);
+
+    /* Ilumina levemente o fundo (pode usar um tom mais claro ou clarear com o lighten do Sass se preferir) */
+    background-color: rgba(39, 63, 87, 0.5);
+
+    /* Faz a pílula do topo (.icon-detalhe) dar um leve "pulso" expandindo 15% */
+    .icon-detalhe {
+      transform: scale(1.15);
+      filter: brightness(1.2);
+      /* Dá um leve ganho de brilho no SVG */
+    }
+  }
+}
+
+.card-link {
+  position: relative;
+  @include flexCenterJustify;
+  width: 100%;
+  min-height: 32.8rem;
+  border-radius: 2rem;
+  border: 0.1rem solid $destaque-10;
+  background: $apoio;
+  backdrop-filter: blur(10px);
+  overflow: visible;
+  padding: 5.546rem 3.487rem 5.546rem 6.688rem;
+  box-sizing: border-box;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease;
+
+  &:hover {
+    transform: translateY(-0.8rem);
+    border-color: rgba(245, 245, 245, 0.4);
+  }
+
+  @include responsivo ('mobile') {
+    padding: 0 1.921rem 0 1.921rem;
+  }
+}
+
+.btn-card {
+  margin-top: 3.2rem;
+  border-radius: 500px;
+  border: 0.4rem solid $destaque-20;
+  background: $destaque-10;
+  display: inline-flex;
+  padding: 1.6rem 4.7rem;
+  align-items: center;
+  align-self: flex-start;
+  color: $principal;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: normal;
+  gap: 0.8rem;
+  text-transform: uppercase;
+  transition: 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+  /* Proíbe o texto de quebrar para a linha de baixo */
+  width: max-content;
+  /* Faz o botão esticar horizontalmente para abraçar todo o texto */
+  justify-content: center;
+  /* Centraliza perfeitamente o texto e o ícone internamente */
+
+  &:hover {
+    background-color: $destaque-20;
+    border-color: $destaque-10;
+    color: $principal;
+  }
+
+  @include responsivo ('laptop') {
+    gap: 0.8rem;
+  }
+
+  @include responsivo ('tablet') {
+    gap: 0.8rem;
+  }
+
+  @include responsivo ('mobile') {
+    gap: 0.8rem;
+    padding: 1.6rem 2.4rem;
+    font-size: 1.6rem;
+    margin-top: 1.6rem;
+    align-self: center;
+  }
+}
+
+.tag-item-bg-gray {
+  button {
+    display: flex;
+    padding: 16px 32px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1000px;
+    opacity: 0.32;
+    background: $destaque-10;
+    color: $principal;
+    font-size: 1.2rem;
+    font-style: normal;
+    font-weight: 400;
+    pointer-events: none;
+  }
+}
+
+.tag-item-border-light {
+  button {
+    display: flex;
+    padding: 16px 32px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1000px;
+    opacity: 0.32;
+    border: 1px solid $destaque-10;
+    color: $texto-10;
+    font-size: 1.2rem;
+    font-style: normal;
+    font-weight: 400;
+    pointer-events: none;
+  }
+}

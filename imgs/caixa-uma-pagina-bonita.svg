@@ -1,0 +1,11 @@
+<svg width="604" height="291" viewBox="0 0 604 291" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="597.153" y="289.801" width="591.708" height="284.359" transform="rotate(180 597.153 289.801)" stroke="url(#paint0_linear_3210_1843)" stroke-width="1.21004"/>
+<rect x="11.4965" y="11.4965" width="10.8903" height="10.8903" transform="rotate(180 11.4965 11.4965)" fill="#ABC3C7" stroke="#ABC3C7" stroke-width="1.21004"/>
+<rect x="603.207" y="12.6997" width="10.8903" height="10.8903" transform="rotate(180 603.207 12.6997)" fill="#ABC3C7" stroke="#ABC3C7" stroke-width="1.21004"/>
+<defs>
+<linearGradient id="paint0_linear_3210_1843" x1="894.217" y1="575.975" x2="894.217" y2="460.428" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ABC3C7"/>
+<stop offset="1" stop-color="#ABC3C7" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

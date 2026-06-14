@@ -1,0 +1,909 @@
+.s-hero {
+  position: relative;
+  width: 100%;
+  /* APLICAÇÃO DIRETA DO SEU BG */
+  background-image: url("../imgs/bg-hero.png");
+  background-position: center top;
+  /* Centraliza na horizontal e cola no topo */
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Preenche a tela toda perfeitamente */
+  @include flex-center;
+  z-index: 1;
+
+  .hero-content {
+    position: relative;
+    width: 100%;
+    @include flexCenterJustify;
+
+    >div:last-child {
+      position: relative;
+      /* OBRIGATÓRIO para ancorar o ícone de programação aqui dentro */
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .left {
+      position: relative;
+
+      p {
+        color: $destaque-10;
+        font-size: 1.6rem;
+        line-height: 120%;
+        letter-spacing: 0.4rem;
+        opacity: 0.64;
+      }
+
+      h1 {
+        max-width: 49.1rem;
+        color: $texto-10;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        line-height: 96%;
+      }
+
+      h2 {
+        max-width: 47.6rem;
+        color: $destaque-10;
+      }
+
+
+    }
+  }
+
+  .floating-arrow {
+    position: absolute;
+
+    /* Alinhamento manual: Ajuste o bottom e left para casar com o seu design */
+    bottom: 35%;
+    left: 5%;
+    z-index: 3;
+
+    /* Aplicação da Animação: 
+       Nome | Duração (3s) | Tipo de curva (suave) | Repetição (infinita) | Direção alternada (vai e volta) */
+    animation: floatingUpAndDown 2s ease-in-out infinite alternate;
+    pointer-events: none;
+    /* Evita que atrapalhe o clique no botão ou texto */
+  }
+
+  .rotating-code {
+    position: absolute;
+
+    /* Alinhamento: Deixando ele fixado na borda esquerda do card da foto */
+    top: 40%;
+    left: 54rem;
+    /* Metade para dentro, metade para fora como no print */
+    z-index: 4;
+
+    /* Aplicação da Animação:
+       Nome | Duração (12s para ser lento) | Tipo de curva (linear/contínuo) | Repetição (infinita) */
+    animation: slowRotation 10s linear infinite;
+  }
+
+  @include responsivo ('laptop') {
+    .rotating-code {
+      left: 50rem;
+    }
+  }
+
+  @include responsivo('tablet') {
+
+    .hero-content {
+      flex-direction: column;
+
+      .left {
+        margin-top: 6.4rem;
+        max-width: 100%;
+        text-align: center;
+
+        h1 {
+          max-width: none;
+        }
+
+        h2 {
+          max-width: 69rem;
+        }
+
+        .btn-whatsapp {
+          margin-bottom: 1.6rem;
+        }
+      }
+    }
+  }
+
+  @include responsivo('mobile') {
+    .hero-content {
+      .left {
+        p {
+          font-size: 1.4rem;
+        }
+
+        h1 {
+          font-size: 4rem;
+        }
+
+        h2 {
+          font-size: 2.4rem;
+        }
+      }
+
+      .right {
+        .floating-arrow {
+          display: none;
+        }
+
+        .rotating-code {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@keyframes floatingUpAndDown {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-1.5rem);
+    /* Move 15px para cima */
+  }
+}
+
+@keyframes slowRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+    /* Faz o giro completo de 360 graus */
+  }
+}
+
+.s-hook {
+  width: 100%;
+  /* Cor de fundo azul escuro acinzentado (ajuste o hexadecimal conforme seu Figma) */
+  background-color: rgba(39, 63, 87, 0.88);
+  border-top: 0.1rem solid rgba(171, 195, 199, 0.64);
+  border-bottom: 0.1rem solid rgba(171, 195, 199, 0.64);
+  backdrop-filter: blur(0.6rem);
+  /* Espaçamento interno: 6.4rem em cima/baixo para dar a altura da faixa, 0 nas laterais */
+  padding: 4.2rem 0;
+  /* Garante que ela se alinhe perfeitamente no fluxo, logo abaixo da Hero */
+  position: relative;
+  z-index: 2;
+  margin-top: -15.5rem;
+
+  .hook-content {
+    width: 100%;
+    max-width: 65.7rem;
+    /* Limita o tamanho para o texto quebrar elegantemente como no print */
+    margin: 0 auto;
+    /* Centraliza o bloco na tela */
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+
+    h4 {
+      color: $texto-10;
+      font-weight: 400;
+      line-height: 120%;
+
+      span {
+        color: $texto-20;
+      }
+    }
+  }
+
+  @include responsivo ('mobile') {
+
+    .hook-content {
+      h4 {
+        font-size: 2rem;
+      }
+
+      span {
+        font-size: 2.2rem;
+      }
+    }
+  }
+}
+
+.s-processos {
+
+  margin-top: 12rem;
+
+  .text-processos {
+    width: 100%;
+    @include flexTotalCenter;
+
+    h2 {
+      color: $destaque-10;
+    }
+
+    span {
+      color: $texto-10;
+      font-size: 4rem;
+    }
+  }
+
+  p {
+    color: $texto-10;
+    font-size: 1.8rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    letter-spacing: 0.3px;
+    opacity: 0.64;
+  }
+
+  .all-card {
+    margin-top: 4.8rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8rem;
+
+    .number {
+      color: $texto-10;
+      text-align: center;
+      font-size: 7.2rem;
+      line-height: 108%;
+    }
+  }
+
+  @include responsivo ('laptop') {
+
+    .all-card {
+      flex-direction: column;
+      align-items: center;
+      padding-right: 7.2rem;
+      gap: 4rem;
+    }
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+
+    .all-card {
+      flex-direction: column;
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+
+  @include responsivo ('mobile') {
+    margin-top: 5.6rem;
+
+    .text-processos {
+      h2 {
+        text-align: center;
+        font-size: 2.4rem;
+      }
+
+      span {
+        font-size: 2.6rem;
+      }
+
+    }
+
+    .all-card {
+      gap: 3.2rem;
+    }
+  }
+}
+
+.s-design {
+  margin-top: 12rem;
+
+  .box-design {
+    @include flex-center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 18.5rem;
+    background: url("../imgs/caixa-design-chama.svg") no-repeat center center;
+
+    h2 {
+      color: $destaque-10;
+      max-width: 56rem;
+    }
+
+    span {
+      color: $texto-10;
+      font-size: 4rem;
+    }
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+  }
+
+  @include responsivo ('mobile') {
+    margin-top: 5.6rem;
+
+    .box-design {
+      background-size: 34rem;
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      span {
+        font-size: 2rem;
+      }
+    }
+  }
+}
+
+.s-cards {
+  margin-top: 12rem;
+  width: 100%;
+  @include flexTotalCenter;
+
+  .cards-container {
+    @include flexColumnCenter;
+    gap: 1.6rem;
+    width: 100%;
+    max-width: 77.7rem;
+    padding: 0 2rem;
+
+    .card-link {
+      position: relative;
+      width: 100%;
+      background: $apoio;
+      border-radius: 2rem;
+
+      .left-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 2;
+
+        .card-tag {
+          font-size: 1.6rem;
+          font-weight: 400;
+          letter-spacing: 0.4em;
+          color: $destaque-10;
+          opacity: 0.64;
+        }
+
+        h4 {
+          font-weight: 400;
+          line-height: 1.2;
+          color: $destaque-10;
+          margin-bottom: 0.4rem;
+          margin-top: 1.6rem;
+
+          span {
+            font-size: 3.2rem;
+            color: $texto-10;
+            font-weight: 700;
+          }
+        }
+
+        .card-description {
+          color: $texto-10;
+          font-size: 1.8rem;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 120%;
+          letter-spacing: 0.3px;
+          opacity: 0.64;
+          max-width: 32.539rem;
+        }
+      }
+    }
+
+    .card-portfolio {
+      background: url(../imgs/bg-link-1.jpg) no-repeat center top;
+      background-size: cover;
+    }
+
+    .card-contato {
+      background: url(../imgs/bg-link-2.jpg) no-repeat center top;
+      background-size: cover;
+    }
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+  }
+
+  @include responsivo ('mobile') {
+    margin-top: 5.6rem;
+
+    .cards-container {
+      .card-portfolio {
+        background: url(../imgs/bg-link-1-mobile.jpg) no-repeat center center;
+        background-size: cover;
+      }
+
+      .card-contato {
+        background: url(../imgs/bg-link-2-mobile.jpg) no-repeat center top;
+        background-size: cover;
+      }
+
+      .card-link {
+        height: 100%;
+        min-height: 58.8rem;
+        display: flex;
+        flex-direction: column;
+        align-self: center;
+        padding: 4rem 2.4rem;
+        align-self: center;
+
+        .left-content {
+          justify-content: flex-end;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          margin-bottom: 0;
+          width: 100%;
+
+          h4 {
+            margin-bottom: 0.8rem;
+            margin-top: 1.2rem;
+
+            span {
+              font-size: 2.2rem;
+            }
+          }
+
+          .card-tag {
+            font-size: 1.4rem;
+          }
+
+          .card-description {
+            font-size: 1.4rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.sobre {
+  margin-top: 12rem;
+
+  .sobre-content {
+    gap: 4rem;
+    @include flexCenterJustify;
+    width: 100%;
+
+    .box-sobre {
+      background: url(../imgs/bg-quem-sou-eu.png) no-repeat center center;
+      width: 100%;
+      flex-direction: column;
+      @include flexCenterJustify;
+      padding-top: 10.4rem;
+    }
+
+    .right {
+      margin-top: 5.6rem;
+      display: relative;
+      max-width: 56.6rem;
+      flex-direction: column;
+      justify-content: center;
+
+      h2 {
+        color: $destaque-10;
+      }
+
+      span {
+        color: $texto-10;
+        font-size: 4rem;
+      }
+
+      h1 {
+        color: $apoio;
+        font-family: "Abhaya Libre";
+        font-size: 4.8rem;
+        font-weight: 700;
+        line-height: 108%;
+      }
+
+      p {
+        font-size: 1.8rem;
+        padding-top: 2rem;
+        font-weight: 400;
+        color: $texto-10;
+        line-height: 120%;
+        letter-spacing: 0.3px;
+      }
+    }
+  }
+
+  @include responsivo ('laptop') {
+
+    .sobre-content {
+      flex-direction: column;
+
+      .right {
+        margin-top: 0;
+      }
+    }
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+
+    .sobre-content {
+      .right {
+        margin-top: 0;
+      }
+    }
+  }
+
+  @include responsivo ('mobile') {
+    .sobre-content {
+      .box-sobre {
+        padding-top: 0;
+        background: none;
+      }
+
+      .right {
+        margin-top: 0;
+
+        h2 {
+          font-size: 2.4rem;
+
+          span {
+            font-size: 2.6rem;
+          }
+        }
+
+        h1 {
+          font-size: 3.2rem;
+        }
+
+        p {
+          font-size: 1.4rem;
+          padding-top: 1.6rem;
+        }
+      }
+    }
+  }
+}
+
+.s-faq {
+  margin-top: 12rem;
+
+  .text-faq {
+    text-align: center;
+
+    p {
+      color: $texto-10;
+      font-size: 1.8rem;
+      line-height: 120%;
+      letter-spacing: 0.3px;
+      opacity: 0.64;
+    }
+
+    h2 {
+      color: $destaque-10;
+    }
+
+    span {
+      color: $texto-10;
+      font-size: 4rem;
+    }
+  }
+
+  .faq {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    position: relative;
+
+    .accordion-trigger,
+    .accordion-reset {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .accordion-item {
+    width: 100%;
+    position: relative;
+    border-bottom: 0.08rem solid rgba(39, 63, 87, 1);
+
+    .accordion-header {
+      width: 100%;
+      @include flexCenterJustify;
+      padding: 2rem 0;
+      cursor: pointer;
+      user-select: none;
+
+      h5 {
+        color: $texto-10;
+        opacity: 0.96;
+        transition: all 0.3s ease;
+      }
+
+      .icon-arrow {
+        flex-shrink: 0;
+        opacity: 0.6;
+        transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+      }
+
+      &:hover {
+        h5 {
+          opacity: 1;
+          color: $texto-10;
+
+          .icon-arrow {
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    .close-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 7.2rem;
+      z-index: 2;
+      cursor: pointer;
+      display: none;
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+      .accordion-text {
+        padding: 0 0 3.2rem 0;
+        opacity: 0;
+        transform: translateY(-0.8rem);
+        transition: opacity 0.3s ease, transform 0.4s ease;
+
+        p {
+          color: $texto-20;
+          font-size: 1.6rem;
+          opacity: 0.88;
+          font-weight: 400;
+          letter-spacing: 0.3px;
+        }
+      }
+    }
+
+    .accordion-trigger:checked {
+      ~.close-overlay {
+        display: block;
+      }
+
+      ~.accordion-header {
+        h5 {
+          color: $texto-10;
+          opacity: 1;
+        }
+
+        .icon-arrow {
+          opacity: 1;
+          transform: rotate(90deg);
+        }
+      }
+
+      ~.accordion-body {
+        max-height: 25rem;
+
+        .accordion-text {
+          opacity: 1;
+          transform: translateY(0);
+          transition-delay: 0.05s;
+        }
+      }
+    }
+
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+  }
+
+  @include responsivo ('mobile') {
+    margin-top: 5.6rem;
+
+    .text-faq {
+      p {
+        font-size: 1.4rem;
+      }
+
+      h2 {
+        font-size: 2.4rem;
+      }
+
+      span {
+        font-size: 2.6rem;
+      }
+    }
+
+    .accordion-item {
+      .accordion-header {
+        h5 {
+          font-size: 1.6rem;
+        }
+      }
+
+      .accordion-body {
+        .accordion-text {
+          p {
+            font-size: 1.4rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.s-pagina-bonita {
+  margin-top: 12rem;
+
+  .pagina-bonita-content {
+    @include flexCenterJustify;
+
+    .text-pagina-bonita {
+      width: 100%;
+      max-width: 61rem;
+      height: 36rem;
+      background: url("../imgs/caixa-uma-pagina-bonita.svg") no-repeat center top;
+      padding-top: 4.8rem;
+      padding-left: 6.4rem;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
+      h2 {
+        color: $destaque-10;
+        margin-bottom: 2rem;
+        max-width: 47rem;
+      }
+
+      span {
+        color: $texto-10;
+        font-size: 4rem;
+      }
+
+      p {
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 120%;
+        letter-spacing: 0.3px;
+        color: $texto-10;
+        opacity: 0.64;
+        max-width: 48rem;
+      }
+
+      .btn-whatsapp {
+        margin-top: 4.8rem;
+      }
+
+    }
+
+    .right-pagina-bonita {
+      width: 100%;
+      max-width: 55.2rem;
+      height: auto;
+      @include flexTotalCenter;
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+    }
+  }
+
+  @include responsivo ('laptop') {
+
+    .pagina-bonita-content {
+      flex-direction: column;
+
+      .text-pagina-bonita {
+        h2 {
+          text-align: center;
+        }
+
+        p {
+          text-align: center;
+        }
+
+        .btn-whatsapp {
+          align-self: center;
+          margin-left: -6.4rem;
+        }
+      }
+
+      .right-pagina-bonita {
+        margin-top: 6.4rem;
+      }
+    }
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+  }
+
+  @include responsivo ('mobile') {
+    margin-top: 5.6rem;
+
+    .pagina-bonita-content {
+      flex-direction: column;
+
+      .text-pagina-bonita {
+        background: none;
+        padding: 0 1.6rem 0 1.6rem;
+        align-items: center;
+        height: auto;
+
+        h2 {
+          font-size: 1.8rem;
+          text-align: center;
+
+          span {
+            font-size: 2rem;
+          }
+        }
+
+        p {
+          text-align: center;
+          font-size: 1.4rem;
+          margin-bottom: 1.6rem;
+        }
+
+        .btn-whatsapp {
+          align-self: center;
+          margin: 0 auto;
+        }
+      }
+
+      .right-pagina-bonita {
+        margin-top: 3.2rem;
+      }
+
+    }
+  }
+}
+
+.s-footer {
+  margin-top: 12rem;
+
+  .container {
+    p {
+      border-top: 0.8px solid $apoio;
+      max-width: 120rem;
+      padding: 4.8rem 0;
+      text-align: center;
+      color: $texto-10;
+      font-size: 1.8rem;
+      line-height: 120%;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  @include responsivo ('tablet') {
+    margin-top: 8rem;
+  }
+
+  @include responsivo ('mobile') {
+    margin-top: 5.6rem;
+
+    .container {
+      p {
+        font-size: 1.6rem;
+        padding: 3.2rem 0;
+      }
+    }
+  }
+}

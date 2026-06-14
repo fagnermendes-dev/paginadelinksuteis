@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Abhaya Libre", sans-serif;
+  font-family: "DM Sans", sans-serif;
+}
+
+img {
+  max-width: 100%;
+  text-decoration: none;
+}
+
+a {
+  display: block;
+  text-decoration: none;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+html {
+  font-size: 62.5%;
+  background-color: $principal;
+  /* Ativa o efeito de câmera deslizando de forma suave pela página */
+  scroll-behavior: smooth;
+
+  /* Dica extra profissional: Se o seu header for FIXO ou STICKY,
+     as seções podem sumir um pouco embaixo dele ao rolar. 
+     Essa linha abaixo avisa o navegador para parar a rolagem um pouco antes! */
+  overflow-x: hidden;
+  /* Regra de ouro para sites com animações em esteira (marquee) */
+}
+
+section {
+  scroll-margin-top: 14.4rem;
+}

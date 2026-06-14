@@ -1,0 +1,10 @@
+<svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-8" y="-8" width="109.375" height="109.375"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(4px);clip-path:url(#bgblur_0_3290_1820_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="8">
+<circle cx="46.6875" cy="46.6875" r="46.6875" fill="white" fill-opacity="0.32"/>
+<circle cx="46.6875" cy="46.6875" r="45.6875" stroke="#ABC3C7" stroke-opacity="0.4" stroke-width="2"/>
+</g>
+<path d="M37.4973 55.6796H32.9133L26.0674 48.8338L32.9133 41.988H37.4973L30.6213 48.8338L37.4973 55.6796ZM41.1249 60.4445L48.6945 33.8152H52.223L44.6534 60.4445H41.1249ZM55.8719 55.6796L62.7479 48.8338L55.8719 41.988H60.4559L67.3017 48.8338L60.4559 55.6796H55.8719Z" fill="#ABC3C7"/>
+<defs>
+<clipPath id="bgblur_0_3290_1820_clip_path" transform="translate(8 8)"><circle cx="46.6875" cy="46.6875" r="46.6875"/>
+</clipPath></defs>
+</svg>

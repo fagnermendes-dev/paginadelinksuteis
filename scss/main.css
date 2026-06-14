@@ -1,0 +1,1101 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Abhaya Libre", sans-serif;
+  font-family: "DM Sans", sans-serif;
+}
+
+img {
+  max-width: 100%;
+  text-decoration: none;
+}
+
+a {
+  display: block;
+  text-decoration: none;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+html {
+  font-size: 62.5%;
+  background-color: #10192A;
+  /* Ativa o efeito de câmera deslizando de forma suave pela página */
+  scroll-behavior: smooth;
+  /* Dica extra profissional: Se o seu header for FIXO ou STICKY,
+     as seções podem sumir um pouco embaixo dele ao rolar. 
+     Essa linha abaixo avisa o navegador para parar a rolagem um pouco antes! */
+  overflow-x: hidden;
+  /* Regra de ouro para sites com animações em esteira (marquee) */
+}
+
+section {
+  scroll-margin-top: 14.4rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 123.2rem;
+  padding: 0 1.6rem;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+}
+h1 span,
+h2 span,
+h3 span,
+h4 span,
+h5 span {
+  font-family: "Abhaya Libre", sans-serif;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 5.6rem;
+}
+
+h2 {
+  font-size: 3.6rem;
+}
+
+h3 {
+  font-size: 3.2rem;
+}
+
+h4 {
+  font-size: 2.8rem;
+}
+
+h5 {
+  font-size: 1.8rem;
+}
+
+.btn-whatsapp {
+  margin-top: 3.2rem;
+  margin-bottom: 11rem;
+  border-radius: 500px;
+  border: 0.4rem solid #698593;
+  background: #ABC3C7;
+  display: inline-flex;
+  padding: 1.6rem 4.7rem;
+  align-items: center;
+  gap: 0.8rem;
+  color: #10192A;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: normal;
+  text-transform: uppercase;
+  transition: 0.3s ease;
+}
+.btn-whatsapp:hover {
+  background-color: #698593;
+  border-color: #ABC3C7;
+  color: #10192A;
+}
+@media (max-width: 560px) {
+  .btn-whatsapp {
+    font-size: 1.6rem;
+    padding: 1.6rem 2.4rem;
+    align-self: center;
+  }
+}
+
+.card-processos {
+  position: relative;
+  width: 100%;
+  max-width: 33rem;
+  display: flex;
+  padding: 3.2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 1.6rem;
+  border: 0.08rem solid rgba(245, 245, 245, 0.32);
+  background: linear-gradient(45deg, #10192A 0%, #273F57 55%, #10192A 100%);
+  left: 7rem;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.card-processos span {
+  position: absolute;
+  top: 48%;
+  left: -6rem;
+  transform: translateY(-43%);
+  font-family: "Abhaya Libre";
+  font-size: 9.6rem;
+  font-weight: 800;
+  color: #F5F5F5;
+  opacity: 0.25;
+  z-index: -1;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+}
+.card-processos .icon {
+  margin-bottom: 2rem;
+  transition: transform 0.4s ease;
+}
+.card-processos .text h3 {
+  color: #F5F5F5;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+.card-processos .text p {
+  color: rgba(245, 245, 245, 0.64);
+  line-height: 120%;
+}
+.card-processos:hover {
+  /* O card levanta de forma suave */
+  transform: translateY(-0.6rem);
+  border-color: rgba(245, 245, 245, 0.64);
+  /* O Efeito Cascata no Número Gigante: */
+}
+.card-processos:hover span {
+  opacity: 1;
+  /* Acende o número com brilho total */
+  /* Mantém o alinhamento vertical (-43%) mas empurra -15px para a esquerda, 
+     criando um efeito físico de deslocamento lindo! */
+  transform: translateY(-43%) translateX(-1.5rem);
+}
+.card-processos:hover {
+  /* Opcional: Faz o ícone dar um pulinho sutil para cima */
+}
+.card-processos:hover .icon {
+  transform: translateY(-0.2rem);
+}
+@media (max-width: 560px) {
+  .card-processos .card-processos {
+    max-width: 27rem;
+  }
+  .card-processos .text p {
+    font-size: 1.4rem;
+  }
+}
+
+.card-servicos {
+  position: relative;
+  width: 100%;
+  max-width: 28.8rem;
+  display: flex;
+  padding: 3.2rem 2.4rem;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1.6rem;
+  background-color: #273F57;
+  transition: background-color 0.3s ease;
+}
+.card-servicos .icon-detalhe {
+  position: absolute;
+  top: -3%;
+  z-index: 2;
+}
+.card-servicos .text {
+  flex-direction: column;
+}
+.card-servicos .text h3 {
+  color: #F5F5F5;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+.card-servicos .text p {
+  color: rgba(245, 245, 245, 0.64);
+  line-height: 120%;
+  max-width: 22rem;
+}
+.card-servicos:hover {
+  /* Faz o card subir 8px de forma muito elegante e fluida */
+  transform: translateY(-0.8rem);
+  /* Ilumina levemente o fundo (pode usar um tom mais claro ou clarear com o lighten do Sass se preferir) */
+  background-color: rgba(39, 63, 87, 0.5);
+  /* Faz a pílula do topo (.icon-detalhe) dar um leve "pulso" expandindo 15% */
+}
+.card-servicos:hover .icon-detalhe {
+  transform: scale(1.15);
+  filter: brightness(1.2);
+  /* Dá um leve ganho de brilho no SVG */
+}
+
+.card-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 32.8rem;
+  border-radius: 2rem;
+  border: 0.1rem solid #ABC3C7;
+  background: #273F57;
+  backdrop-filter: blur(10px);
+  overflow: visible;
+  padding: 5.546rem 3.487rem 5.546rem 6.688rem;
+  box-sizing: border-box;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease;
+}
+.card-link:hover {
+  transform: translateY(-0.8rem);
+  border-color: rgba(245, 245, 245, 0.4);
+}
+@media (max-width: 560px) {
+  .card-link {
+    padding: 0 1.921rem 0 1.921rem;
+  }
+}
+
+.btn-card {
+  margin-top: 3.2rem;
+  border-radius: 500px;
+  border: 0.4rem solid #698593;
+  background: #ABC3C7;
+  display: inline-flex;
+  padding: 1.6rem 4.7rem;
+  align-items: center;
+  align-self: flex-start;
+  color: #10192A;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: normal;
+  gap: 0.8rem;
+  text-transform: uppercase;
+  transition: 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+  /* Proíbe o texto de quebrar para a linha de baixo */
+  width: -moz-max-content;
+  width: max-content;
+  /* Faz o botão esticar horizontalmente para abraçar todo o texto */
+  justify-content: center;
+  /* Centraliza perfeitamente o texto e o ícone internamente */
+}
+.btn-card:hover {
+  background-color: #698593;
+  border-color: #ABC3C7;
+  color: #10192A;
+}
+@media (max-width: 1200px) {
+  .btn-card {
+    gap: 0.8rem;
+  }
+}
+@media (max-width: 991px) {
+  .btn-card {
+    gap: 0.8rem;
+  }
+}
+@media (max-width: 560px) {
+  .btn-card {
+    gap: 0.8rem;
+    padding: 1.6rem 2.4rem;
+    font-size: 1.6rem;
+    margin-top: 1.6rem;
+    align-self: center;
+  }
+}
+
+.tag-item-bg-gray button {
+  display: flex;
+  padding: 16px 32px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1000px;
+  opacity: 0.32;
+  background: #ABC3C7;
+  color: #10192A;
+  font-size: 1.2rem;
+  font-style: normal;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.tag-item-border-light button {
+  display: flex;
+  padding: 16px 32px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1000px;
+  opacity: 0.32;
+  border: 1px solid #ABC3C7;
+  color: #F5F5F5;
+  font-size: 1.2rem;
+  font-style: normal;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.s-hero {
+  position: relative;
+  width: 100%;
+  /* APLICAÇÃO DIRETA DO SEU BG */
+  background-image: url("../imgs/bg-hero.png");
+  background-position: center top;
+  /* Centraliza na horizontal e cola no topo */
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Preenche a tela toda perfeitamente */
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+.s-hero .hero-content {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s-hero .hero-content > div:last-child {
+  position: relative;
+  /* OBRIGATÓRIO para ancorar o ícone de programação aqui dentro */
+  display: flex;
+  align-items: flex-end;
+}
+.s-hero .hero-content .left {
+  position: relative;
+}
+.s-hero .hero-content .left p {
+  color: #ABC3C7;
+  font-size: 1.6rem;
+  line-height: 120%;
+  letter-spacing: 0.4rem;
+  opacity: 0.64;
+}
+.s-hero .hero-content .left h1 {
+  max-width: 49.1rem;
+  color: #F5F5F5;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  line-height: 96%;
+}
+.s-hero .hero-content .left h2 {
+  max-width: 47.6rem;
+  color: #ABC3C7;
+}
+.s-hero .floating-arrow {
+  position: absolute;
+  /* Alinhamento manual: Ajuste o bottom e left para casar com o seu design */
+  bottom: 35%;
+  left: 5%;
+  z-index: 3;
+  /* Aplicação da Animação: 
+     Nome | Duração (3s) | Tipo de curva (suave) | Repetição (infinita) | Direção alternada (vai e volta) */
+  animation: floatingUpAndDown 2s ease-in-out infinite alternate;
+  pointer-events: none;
+  /* Evita que atrapalhe o clique no botão ou texto */
+}
+.s-hero .rotating-code {
+  position: absolute;
+  /* Alinhamento: Deixando ele fixado na borda esquerda do card da foto */
+  top: 40%;
+  left: 54rem;
+  /* Metade para dentro, metade para fora como no print */
+  z-index: 4;
+  /* Aplicação da Animação:
+     Nome | Duração (12s para ser lento) | Tipo de curva (linear/contínuo) | Repetição (infinita) */
+  animation: slowRotation 10s linear infinite;
+}
+@media (max-width: 1200px) {
+  .s-hero .rotating-code {
+    left: 50rem;
+  }
+}
+@media (max-width: 991px) {
+  .s-hero .hero-content {
+    flex-direction: column;
+  }
+  .s-hero .hero-content .left {
+    margin-top: 6.4rem;
+    max-width: 100%;
+    text-align: center;
+  }
+  .s-hero .hero-content .left h1 {
+    max-width: none;
+  }
+  .s-hero .hero-content .left h2 {
+    max-width: 69rem;
+  }
+  .s-hero .hero-content .left .btn-whatsapp {
+    margin-bottom: 1.6rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-hero .hero-content .left p {
+    font-size: 1.4rem;
+  }
+  .s-hero .hero-content .left h1 {
+    font-size: 4rem;
+  }
+  .s-hero .hero-content .left h2 {
+    font-size: 2.4rem;
+  }
+  .s-hero .hero-content .right .floating-arrow {
+    display: none;
+  }
+  .s-hero .hero-content .right .rotating-code {
+    display: none;
+  }
+}
+
+@keyframes floatingUpAndDown {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-1.5rem);
+    /* Move 15px para cima */
+  }
+}
+@keyframes slowRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    /* Faz o giro completo de 360 graus */
+  }
+}
+.s-hook {
+  width: 100%;
+  /* Cor de fundo azul escuro acinzentado (ajuste o hexadecimal conforme seu Figma) */
+  background-color: rgba(39, 63, 87, 0.88);
+  border-top: 0.1rem solid rgba(171, 195, 199, 0.64);
+  border-bottom: 0.1rem solid rgba(171, 195, 199, 0.64);
+  backdrop-filter: blur(0.6rem);
+  /* Espaçamento interno: 6.4rem em cima/baixo para dar a altura da faixa, 0 nas laterais */
+  padding: 4.2rem 0;
+  /* Garante que ela se alinhe perfeitamente no fluxo, logo abaixo da Hero */
+  position: relative;
+  z-index: 2;
+  margin-top: -15.5rem;
+}
+.s-hook .hook-content {
+  width: 100%;
+  max-width: 65.7rem;
+  /* Limita o tamanho para o texto quebrar elegantemente como no print */
+  margin: 0 auto;
+  /* Centraliza o bloco na tela */
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+}
+.s-hook .hook-content h4 {
+  color: #F5F5F5;
+  font-weight: 400;
+  line-height: 120%;
+}
+.s-hook .hook-content h4 span {
+  color: rgba(245, 245, 245, 0.64);
+}
+@media (max-width: 560px) {
+  .s-hook .hook-content h4 {
+    font-size: 2rem;
+  }
+  .s-hook .hook-content span {
+    font-size: 2.2rem;
+  }
+}
+
+.s-processos {
+  margin-top: 12rem;
+}
+.s-processos .text-processos {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s-processos .text-processos h2 {
+  color: #ABC3C7;
+}
+.s-processos .text-processos span {
+  color: #F5F5F5;
+  font-size: 4rem;
+}
+.s-processos p {
+  color: #F5F5F5;
+  font-size: 1.8rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+  opacity: 0.64;
+}
+.s-processos .all-card {
+  margin-top: 4.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8rem;
+}
+.s-processos .all-card .number {
+  color: #F5F5F5;
+  text-align: center;
+  font-size: 7.2rem;
+  line-height: 108%;
+}
+@media (max-width: 1200px) {
+  .s-processos .all-card {
+    flex-direction: column;
+    align-items: center;
+    padding-right: 7.2rem;
+    gap: 4rem;
+  }
+}
+@media (max-width: 991px) {
+  .s-processos {
+    margin-top: 8rem;
+  }
+  .s-processos .all-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-processos {
+    margin-top: 5.6rem;
+  }
+  .s-processos .text-processos h2 {
+    text-align: center;
+    font-size: 2.4rem;
+  }
+  .s-processos .text-processos span {
+    font-size: 2.6rem;
+  }
+  .s-processos .all-card {
+    gap: 3.2rem;
+  }
+}
+
+.s-design {
+  margin-top: 12rem;
+}
+.s-design .box-design {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 18.5rem;
+  background: url("../imgs/caixa-design-chama.svg") no-repeat center center;
+}
+.s-design .box-design h2 {
+  color: #ABC3C7;
+  max-width: 56rem;
+}
+.s-design .box-design span {
+  color: #F5F5F5;
+  font-size: 4rem;
+}
+@media (max-width: 991px) {
+  .s-design {
+    margin-top: 8rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-design {
+    margin-top: 5.6rem;
+  }
+  .s-design .box-design {
+    background-size: 34rem;
+  }
+  .s-design .box-design h2 {
+    font-size: 1.8rem;
+  }
+  .s-design .box-design span {
+    font-size: 2rem;
+  }
+}
+
+.s-cards {
+  margin-top: 12rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s-cards .cards-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  width: 100%;
+  max-width: 77.7rem;
+  padding: 0 2rem;
+}
+.s-cards .cards-container .card-link {
+  position: relative;
+  width: 100%;
+  background: #273F57;
+  border-radius: 2rem;
+}
+.s-cards .cards-container .card-link .left-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+}
+.s-cards .cards-container .card-link .left-content .card-tag {
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: #ABC3C7;
+  opacity: 0.64;
+}
+.s-cards .cards-container .card-link .left-content h4 {
+  font-weight: 400;
+  line-height: 1.2;
+  color: #ABC3C7;
+  margin-bottom: 0.4rem;
+  margin-top: 1.6rem;
+}
+.s-cards .cards-container .card-link .left-content h4 span {
+  font-size: 3.2rem;
+  color: #F5F5F5;
+  font-weight: 700;
+}
+.s-cards .cards-container .card-link .left-content .card-description {
+  color: #F5F5F5;
+  font-size: 1.8rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+  opacity: 0.64;
+  max-width: 32.539rem;
+}
+.s-cards .cards-container .card-portfolio {
+  background: url(../imgs/bg-link-1.jpg) no-repeat center top;
+  background-size: cover;
+}
+.s-cards .cards-container .card-contato {
+  background: url(../imgs/bg-link-2.jpg) no-repeat center top;
+  background-size: cover;
+}
+@media (max-width: 991px) {
+  .s-cards {
+    margin-top: 8rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-cards {
+    margin-top: 5.6rem;
+  }
+  .s-cards .cards-container .card-portfolio {
+    background: url(../imgs/bg-link-1-mobile.jpg) no-repeat center center;
+    background-size: cover;
+  }
+  .s-cards .cards-container .card-contato {
+    background: url(../imgs/bg-link-2-mobile.jpg) no-repeat center top;
+    background-size: cover;
+  }
+  .s-cards .cards-container .card-link {
+    height: 100%;
+    min-height: 58.8rem;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    padding: 4rem 2.4rem;
+    align-self: center;
+  }
+  .s-cards .cards-container .card-link .left-content {
+    justify-content: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 0;
+    width: 100%;
+  }
+  .s-cards .cards-container .card-link .left-content h4 {
+    margin-bottom: 0.8rem;
+    margin-top: 1.2rem;
+  }
+  .s-cards .cards-container .card-link .left-content h4 span {
+    font-size: 2.2rem;
+  }
+  .s-cards .cards-container .card-link .left-content .card-tag {
+    font-size: 1.4rem;
+  }
+  .s-cards .cards-container .card-link .left-content .card-description {
+    font-size: 1.4rem;
+  }
+}
+
+.sobre {
+  margin-top: 12rem;
+}
+.sobre .sobre-content {
+  gap: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.sobre .sobre-content .box-sobre {
+  background: url(../imgs/bg-quem-sou-eu.png) no-repeat center center;
+  width: 100%;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10.4rem;
+}
+.sobre .sobre-content .right {
+  margin-top: 5.6rem;
+  display: relative;
+  max-width: 56.6rem;
+  flex-direction: column;
+  justify-content: center;
+}
+.sobre .sobre-content .right h2 {
+  color: #ABC3C7;
+}
+.sobre .sobre-content .right span {
+  color: #F5F5F5;
+  font-size: 4rem;
+}
+.sobre .sobre-content .right h1 {
+  color: #273F57;
+  font-family: "Abhaya Libre";
+  font-size: 4.8rem;
+  font-weight: 700;
+  line-height: 108%;
+}
+.sobre .sobre-content .right p {
+  font-size: 1.8rem;
+  padding-top: 2rem;
+  font-weight: 400;
+  color: #F5F5F5;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+}
+@media (max-width: 1200px) {
+  .sobre .sobre-content {
+    flex-direction: column;
+  }
+  .sobre .sobre-content .right {
+    margin-top: 0;
+  }
+}
+@media (max-width: 991px) {
+  .sobre {
+    margin-top: 8rem;
+  }
+  .sobre .sobre-content .right {
+    margin-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .sobre .sobre-content .box-sobre {
+    padding-top: 0;
+    background: none;
+  }
+  .sobre .sobre-content .right {
+    margin-top: 0;
+  }
+  .sobre .sobre-content .right h2 {
+    font-size: 2.4rem;
+  }
+  .sobre .sobre-content .right h2 span {
+    font-size: 2.6rem;
+  }
+  .sobre .sobre-content .right h1 {
+    font-size: 3.2rem;
+  }
+  .sobre .sobre-content .right p {
+    font-size: 1.4rem;
+    padding-top: 1.6rem;
+  }
+}
+
+.s-faq {
+  margin-top: 12rem;
+}
+.s-faq .text-faq {
+  text-align: center;
+}
+.s-faq .text-faq p {
+  color: #F5F5F5;
+  font-size: 1.8rem;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+  opacity: 0.64;
+}
+.s-faq .text-faq h2 {
+  color: #ABC3C7;
+}
+.s-faq .text-faq span {
+  color: #F5F5F5;
+  font-size: 4rem;
+}
+.s-faq .faq {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  position: relative;
+}
+.s-faq .faq .accordion-trigger,
+.s-faq .faq .accordion-reset {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.s-faq .accordion-item {
+  width: 100%;
+  position: relative;
+  border-bottom: 0.08rem solid rgb(39, 63, 87);
+}
+.s-faq .accordion-item .accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 0;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.s-faq .accordion-item .accordion-header h5 {
+  color: #F5F5F5;
+  opacity: 0.96;
+  transition: all 0.3s ease;
+}
+.s-faq .accordion-item .accordion-header .icon-arrow {
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+}
+.s-faq .accordion-item .accordion-header:hover h5 {
+  opacity: 1;
+  color: #F5F5F5;
+}
+.s-faq .accordion-item .accordion-header:hover h5 .icon-arrow {
+  opacity: 1;
+}
+.s-faq .accordion-item .close-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 7.2rem;
+  z-index: 2;
+  cursor: pointer;
+  display: none;
+}
+.s-faq .accordion-item .accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.s-faq .accordion-item .accordion-body .accordion-text {
+  padding: 0 0 3.2rem 0;
+  opacity: 0;
+  transform: translateY(-0.8rem);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+.s-faq .accordion-item .accordion-body .accordion-text p {
+  color: rgba(245, 245, 245, 0.64);
+  font-size: 1.6rem;
+  opacity: 0.88;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+.s-faq .accordion-item .accordion-trigger:checked ~ .close-overlay {
+  display: block;
+}
+.s-faq .accordion-item .accordion-trigger:checked ~ .accordion-header h5 {
+  color: #F5F5F5;
+  opacity: 1;
+}
+.s-faq .accordion-item .accordion-trigger:checked ~ .accordion-header .icon-arrow {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+.s-faq .accordion-item .accordion-trigger:checked ~ .accordion-body {
+  max-height: 25rem;
+}
+.s-faq .accordion-item .accordion-trigger:checked ~ .accordion-body .accordion-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.05s;
+}
+@media (max-width: 991px) {
+  .s-faq {
+    margin-top: 8rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-faq {
+    margin-top: 5.6rem;
+  }
+  .s-faq .text-faq p {
+    font-size: 1.4rem;
+  }
+  .s-faq .text-faq h2 {
+    font-size: 2.4rem;
+  }
+  .s-faq .text-faq span {
+    font-size: 2.6rem;
+  }
+  .s-faq .accordion-item .accordion-header h5 {
+    font-size: 1.6rem;
+  }
+  .s-faq .accordion-item .accordion-body .accordion-text p {
+    font-size: 1.4rem;
+  }
+}
+
+.s-pagina-bonita {
+  margin-top: 12rem;
+}
+.s-pagina-bonita .pagina-bonita-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s-pagina-bonita .pagina-bonita-content .text-pagina-bonita {
+  width: 100%;
+  max-width: 61rem;
+  height: 36rem;
+  background: url("../imgs/caixa-uma-pagina-bonita.svg") no-repeat center top;
+  padding-top: 4.8rem;
+  padding-left: 6.4rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.s-pagina-bonita .pagina-bonita-content .text-pagina-bonita h2 {
+  color: #ABC3C7;
+  margin-bottom: 2rem;
+  max-width: 47rem;
+}
+.s-pagina-bonita .pagina-bonita-content .text-pagina-bonita span {
+  color: #F5F5F5;
+  font-size: 4rem;
+}
+.s-pagina-bonita .pagina-bonita-content .text-pagina-bonita p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+  color: #F5F5F5;
+  opacity: 0.64;
+  max-width: 48rem;
+}
+.s-pagina-bonita .pagina-bonita-content .text-pagina-bonita .btn-whatsapp {
+  margin-top: 4.8rem;
+}
+.s-pagina-bonita .pagina-bonita-content .right-pagina-bonita {
+  width: 100%;
+  max-width: 55.2rem;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.s-pagina-bonita .pagina-bonita-content .right-pagina-bonita img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 1200px) {
+  .s-pagina-bonita .pagina-bonita-content {
+    flex-direction: column;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita h2 {
+    text-align: center;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita p {
+    text-align: center;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita .btn-whatsapp {
+    align-self: center;
+    margin-left: -6.4rem;
+  }
+  .s-pagina-bonita .pagina-bonita-content .right-pagina-bonita {
+    margin-top: 6.4rem;
+  }
+}
+@media (max-width: 991px) {
+  .s-pagina-bonita {
+    margin-top: 8rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-pagina-bonita {
+    margin-top: 5.6rem;
+  }
+  .s-pagina-bonita .pagina-bonita-content {
+    flex-direction: column;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita {
+    background: none;
+    padding: 0 1.6rem 0 1.6rem;
+    align-items: center;
+    height: auto;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita h2 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita h2 span {
+    font-size: 2rem;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita p {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.6rem;
+  }
+  .s-pagina-bonita .pagina-bonita-content .text-pagina-bonita .btn-whatsapp {
+    align-self: center;
+    margin: 0 auto;
+  }
+  .s-pagina-bonita .pagina-bonita-content .right-pagina-bonita {
+    margin-top: 3.2rem;
+  }
+}
+
+.s-footer {
+  margin-top: 12rem;
+}
+.s-footer .container p {
+  border-top: 0.8px solid #273F57;
+  max-width: 120rem;
+  padding: 4.8rem 0;
+  text-align: center;
+  color: #F5F5F5;
+  font-size: 1.8rem;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+}
+@media (max-width: 991px) {
+  .s-footer {
+    margin-top: 8rem;
+  }
+}
+@media (max-width: 560px) {
+  .s-footer {
+    margin-top: 5.6rem;
+  }
+  .s-footer .container p {
+    font-size: 1.6rem;
+    padding: 3.2rem 0;
+  }
+}/*# sourceMappingURL=main.css.map */
